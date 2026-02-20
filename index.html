@@ -6,6 +6,59 @@
 <title>Bright Future Academy | Classes 9–12 + NEET/JEE</title>
 
 <style>
+  /* Smooth Transition */
+*{
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+/* LIGHT THEME DEFAULT */
+body{
+  --bg:#0b1220;
+  --card:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.12);
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+}
+
+/* Light mode override */
+body.light{
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --text:#0f172a;
+  --muted:#475569;
+}
+
+/* Apply background variable */
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* Premium Toggle Button */
+.theme-toggle{
+  position:fixed;
+  top:18px;
+  right:18px;
+  z-index:5000;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+  transition:.3s;
+}
+
+.theme-toggle:hover{
+  transform:translateY(-3px) scale(1.05);
+}
 :root{
   --bg:#0b1220;
   --card:rgba(255,255,255,.06);
@@ -333,6 +386,7 @@ footer{
 </head>
 
 <body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
 
 <div class="topbar">
   <div class="container nav">
@@ -549,6 +603,23 @@ footer{
   <a class="wa" href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
   <a class="call" href="tel:+919876543210" aria-label="Call">📞</a>
 </div>
+  /* Premium Theme Toggle */
+function toggleTheme(){
+  const body = document.body;
+  const btn = document.querySelector(".theme-toggle");
+
+  if(body.classList.contains("light")){
+    body.classList.remove("light");
+    btn.innerHTML = "☀️";
+  }else{
+    body.classList.add("light");
+    btn.innerHTML = "🌙";
+  }
+}
+
+/* Default Always Light */
+document.body.classList.add("light");
+document.querySelector(".theme-toggle").innerHTML = "🌙";
 
 </body>
 </html>
